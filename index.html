@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111322">
+<title>HSC 27 • Study Tracker + Ask Astra</title>
+<style>
+:root{--bg:#0c0f1b;--panel:#151a2b;--panel2:#1a2034;--line:#2a3350;--text:#eef1ff;--muted:#a8b0ca;--accent:#9b8cff;--cyan:#6dd6d1;--gold:#f4c96b;--green:#7ed5a2;--red:#ff8e9a;--shadow:0 14px 34px rgba(0,0,0,.24)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(1000px 600px at 85% -10%,rgba(111,93,208,.19),transparent 55%),radial-gradient(800px 500px at -20% 25%,rgba(61,166,171,.12),transparent 55%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali","Hind Siliguri",sans-serif;line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer} .wrap{max-width:980px;margin:0 auto;padding:18px 14px 48px}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:8px 0 18px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.09em;font-weight:800}.title{font-size:clamp(22px,5vw,32px);line-height:1.2;margin:6px 0 5px;font-weight:850}.subtitle{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.btn{border:1px solid var(--line);color:var(--text);background:#202741;padding:9px 12px;border-radius:12px;font-size:13px;font-weight:700}.btn.primary{background:linear-gradient(135deg,#7c6ce0,#4e9eab);border:0}.btn.ghost{background:transparent}.btn.small{padding:6px 9px;font-size:12px}.btn:active{transform:translateY(1px)}
+.notice{background:rgba(244,201,107,.09);border:1px solid rgba(244,201,107,.25);padding:11px 13px;border-radius:14px;color:#f5dfab;font-size:12px;margin-bottom:14px}.notice.ok{background:rgba(126,213,162,.08);border-color:rgba(126,213,162,.23);color:#b8efcb}.hero{background:linear-gradient(135deg,rgba(123,108,224,.20),rgba(78,158,171,.12)),var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-bottom:13px}.hero-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.day-kicker{font-size:12px;color:var(--cyan);font-weight:800}.date-big{font-size:20px;font-weight:850;margin:3px 0}.goal{background:rgba(9,12,23,.45);padding:8px 11px;border:1px solid rgba(255,255,255,.08);border-radius:13px;text-align:right;min-width:86px}.goal b{display:block;font-size:20px}.goal span{font-size:10px;color:var(--muted)}.bar{height:9px;background:#272e47;border-radius:100px;overflow:hidden;margin:13px 0 7px}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));width:0%;border-radius:100px;transition:width .2s}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}.stat{background:rgba(5,8,18,.23);border:1px solid rgba(255,255,255,.06);border-radius:13px;padding:9px}.stat strong{font-size:18px;display:block}.stat small{color:var(--muted);font-size:11px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 1px 10px;margin:6px 0 8px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;border:1px solid var(--line);border-radius:100px;padding:8px 13px;background:transparent;color:var(--muted);font-size:13px;font-weight:750}.tab.active{background:#272545;color:#fff;border-color:#5e5a96}.section{display:none}.section.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 2px 12px}.section-head h2{font-size:18px;margin:0}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}
+.daynav{display:grid;grid-template-columns:42px 1fr 42px;gap:8px;align-items:center;margin-bottom:12px}.arrow{height:39px;border-radius:12px}.date-select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:10px 12px;font-weight:700;min-width:0}.task-list{display:grid;gap:9px}.task{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:start;transition:border-color .15s,opacity .15s}.task.done{border-color:rgba(126,213,162,.45);background:linear-gradient(100deg,rgba(126,213,162,.08),transparent 70%),var(--panel)}.task.done .task-title{text-decoration:line-through;color:#b6c8bf}.check{appearance:none;width:22px;height:22px;border:1.5px solid #64708e;border-radius:7px;margin:2px 0 0;display:grid;place-items:center;background:#111729}.check:checked{background:var(--green);border-color:var(--green)}.check:checked:after{content:"✓";color:#10251a;font-size:15px;font-weight:900}.task-title{font-weight:800;font-size:14px;margin:0 0 3px}.task-desc{font-size:12px;color:var(--muted);margin:0}.task-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px}.tag{font-size:10px;font-weight:800;border-radius:99px;padding:3px 7px;background:#27304a;color:#ccd6f2}.tag.new{background:rgba(155,140,255,.15);color:#c8bdff}.tag.rev{background:rgba(109,214,209,.13);color:#9ce7e2}.tag.fixed{background:rgba(244,201,107,.13);color:#f6d995}.mins{font-size:11px;color:var(--cyan);font-weight:800;white-space:nowrap}.task-note{margin-top:8px;width:100%;background:#101527;border:1px solid #29324a;border-radius:9px;color:var(--text);padding:7px 9px;font-size:12px;resize:vertical;min-height:34px}.task-note::placeholder{color:#75809c}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:11px}.card h3{font-size:15px;margin:0 0 8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.field input,.field textarea,.field select{width:100%;background:#101527;border:1px solid #303a56;color:var(--text);border-radius:10px;padding:9px;font-size:13px}.field textarea{min-height:72px;resize:vertical}.dayfoot{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day-chip{background:#111729;border:1px solid var(--line);border-radius:10px;min-height:54px;padding:6px 3px;text-align:center;color:var(--text);font-size:11px}.day-chip.selected{border-color:var(--accent);background:#29244a}.day-chip b{display:block;font-size:14px}.day-chip i{display:block;height:4px;background:#303a56;border-radius:9px;margin-top:5px;overflow:hidden}.day-chip i em{display:block;height:100%;background:var(--green)}
+.plan-list{display:grid;gap:7px}.plan-row{display:grid;grid-template-columns:52px 1fr auto;gap:9px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:9px 10px}.plan-row.current{border-color:var(--accent);background:#211f3c}.plan-date{font-weight:850;color:var(--cyan);font-size:12px}.plan-main b{display:block;font-size:12px}.plan-main small{display:block;color:var(--muted);font-size:10px}.plan-pct{font-size:11px;color:var(--muted);font-weight:800}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px}.filter{background:transparent;border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:11px}.filter.active{background:#29244a;border-color:#6c64a9;color:white}.subject-block{margin-bottom:13px}.subject-title{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:850;margin-bottom:7px}.chapter{display:flex;gap:9px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px;margin-bottom:6px}.chapter input{accent-color:var(--green);width:17px;height:17px;margin-top:3px;flex:0 0 auto}.chapter label{flex:1;min-width:0;font-size:12px}.chapter small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.status-pill{font-size:9px;font-weight:800;padding:3px 6px;border-radius:99px;white-space:nowrap;background:#27304a;color:#bdc9e6}.status-pill.new{background:rgba(155,140,255,.17);color:#c7bdff}.status-pill.done{background:rgba(126,213,162,.15);color:#a6e7be}.status-pill.teacher{background:rgba(244,201,107,.14);color:#f5d995}
+.subject-progress{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.subprog{background:#111729;border:1px solid #2a3450;border-radius:12px;padding:10px}.subprog b{font-size:12px}.subprog small{color:var(--muted);display:block;font-size:10px}.mini-bar{height:5px;border-radius:99px;background:#303a56;margin-top:7px;overflow:hidden}.mini-bar i{display:block;background:linear-gradient(90deg,var(--accent),var(--cyan));height:100%}.footnote{font-size:11px;color:var(--muted);padding:7px 2px 0}.hide{display:none!important}.save-status{font-size:10px;color:var(--green);margin-top:8px}.bottom-space{height:10px}
+@media(min-width:720px){.wrap{padding:26px 24px 54px}.task-list{grid-template-columns:1fr 1fr}.task{min-height:132px}.hero{padding:20px}.plan-list{grid-template-columns:1fr 1fr}.subject-progress{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:430px){.top{display:block}.top-actions{justify-content:flex-start;margin-top:10px}.two{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:8px}.stat strong{font-size:16px}.task{grid-template-columns:24px 1fr auto;padding:10px}.task-desc{font-size:11px}.mins{font-size:10px}}
+@media print{body{background:white;color:black}.top-actions,.tabs,.daynav,.task-note,.dayfoot,.btn{display:none!important}.section{display:block!important}.task,.card,.hero{break-inside:avoid;background:white;color:black;border:1px solid #aaa;box-shadow:none}.task-desc,.muted,.tiny{color:#444}.wrap{max-width:none}}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+\n</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">HSC 2027 · TEST PREPARATION</div>
+      <div class="title">৫১ দিনের Study Tracker</div>
+      <div class="subtitle">১ ডিসেম্বর ২০২৬ — ২০ জানুয়ারি ২০২৭ · HSC + Engineering/BUET preparation</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost small" id="exportBtn">ব্যাকআপ Export</button>
+      <button class="btn ghost small" id="importBtn">Import</button>
+      <button class="btn ghost small" onclick="window.print()">Print / PDF</button>
+      <input id="importFile" type="file" accept="application/json,.json" class="hide">
+    </div>
+  </header>
+  <div class="notice ok"><b>৩০ নভেম্বর সম্পন্ন ✓</b> · Math: Statics ৮.১ · ICT: Algebra ও Logic Gate · Chemistry: Organic ১৭+১৮, Type-০৯/১০ + CQ · Biology: Reproduction-০২ ও Class Reproduction-০৩ · Physics: চলতড়িৎ-৩। এখন রুটিন ১ ডিসেম্বর থেকে শুরু।</div>
+  <div id="storageNotice" class="notice ok">এই ফাইলে তোমার অগ্রগতি এই ব্রাউজারেই সেভ হবে। মাঝে মাঝে Export backup রেখে দিও।</div>
+  <div class="hero">
+    <div class="hero-head">
+      <div><div class="day-kicker" id="dayKicker">DAY 01 / 51</div><div class="date-big" id="heroDate">১ ডিসেম্বর ২০২৬</div><div class="tiny" id="dayFocus">আজকের মূল লক্ষ্য</div></div>
+      <div class="goal"><b>১০.৫h</b><span>দৈনিক লক্ষ্য</span></div>
+    </div>
+    <div class="bar"><i id="dayBar"></i></div>
+    <div class="tiny" id="dayProgressText">০ / ৭টি কাজ সম্পন্ন</div>
+    <div class="stats">
+      <div class="stat"><strong id="doneCount">০/৭</strong><small>আজকের কাজ</small></div>
+      <div class="stat"><strong id="doneHours">০h</strong><small>সম্পন্ন সময়</small></div>
+      <div class="stat"><strong id="overallPct">০%</strong><small>মোট অগ্রগতি</small></div>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="today">আজকের রুটিন</button>
+    <button class="tab" data-tab="roadmap">৫১ দিনের প্ল্যান</button>
+    <button class="tab" data-tab="syllabus">সিলেবাস ট্র্যাকার</button>
+    <button class="tab" data-tab="progress">অগ্রগতি ও নোট</button>
+    <button class="tab" data-tab="astra">Ask Astra ✦</button>
+  </nav>
+
+  <section class="section active" id="today">
+    <div class="daynav">
+      <button class="btn arrow" id="prevDay" aria-label="আগের দিন">‹</button>
+      <select class="date-select" id="dateSelect" aria-label="তারিখ নির্বাচন"></select>
+      <button class="btn arrow" id="nextDay" aria-label="পরের দিন">›</button>
+    </div>
+    <div class="section-head"><h2>আজকের ৭টি Study Block</h2><span class="tiny" id="newRevRatio">নতুন ৬h ৪৫m · রিভিশন ৩h ৪৫m</span></div>
+    <div class="task-list" id="taskList"></div>
+    <div class="dayfoot">
+      <button class="btn primary" id="markAll">সব কাজ সম্পন্ন</button>
+      <button class="btn" id="clearDay">আজকের চেকবক্স রিসেট</button>
+    </div>
+    <div class="card">
+      <h3>আজকের বাস্তব হিসাব</h3>
+      <div class="two">
+        <div class="field"><label for="actualHours">আজ মোট কত ঘণ্টা পড়লে?</label><input id="actualHours" type="number" min="0" max="18" step="0.25" placeholder="যেমন ৯.৫"></div>
+        <div class="field"><label for="dayMood">আজকের দিনের অবস্থা</label><select id="dayMood"><option value="">বেছে নাও</option><option>দারুণ productive</option><option>মোটামুটি</option><option>কম হয়েছে, কাল পুষিয়ে নেব</option><option>বিশ্রাম দরকার ছিল</option></select></div>
+      </div>
+      <div class="field" style="margin-top:9px"><label for="dayNote">আজকের নোট / আটকে থাকা টপিক</label><textarea id="dayNote" placeholder="কোন অঙ্ক আটকাল, কোন ক্লাস অসম্পূর্ণ, কাল কী ধরবে..."></textarea></div>
+      <div class="save-status" id="saveStatus">Auto-save চালু</div>
+    </div>
+    <div class="card">
+      <h3>সাপ্তাহিক ভিউ</h3>
+      <div class="week-grid" id="weekGrid"></div>
+      <div class="footnote">যে দিনের ঘর চাপবে, সেই দিনের রুটিন খুলবে। সবুজ বার = কাজের অগ্রগতি।</div>
+    </div>
+  </section>
+
+  <section class="section" id="roadmap">
+    <div class="section-head"><h2>পুরো ৫১ দিনের রোডম্যাপ</h2><span class="tiny">একটি দিন চাপলেই খুলবে</span></div>
+    <div class="filters" id="roadFilters">
+      <button class="filter active" data-filter="all">সব দিন</button><button class="filter" data-filter="physics">Physics</button><button class="filter" data-filter="chemistry">Chemistry</button><button class="filter" data-filter="math">Math</button><button class="filter" data-filter="biology">Biology</button><button class="filter" data-filter="final">Final review</button>
+    </div>
+    <div class="plan-list" id="planList"></div>
+  </section>
+
+  <section class="section" id="syllabus">
+    <div class="section-head"><h2>পূর্ণ সিলেবাস ট্র্যাকার</h2><span class="tiny">যা শেষ হবে, টিক দাও</span></div>
+    <div class="notice">এখানে ২০২৭ ব্যাচের জন্য প্রচলিত একাদশ–দ্বাদশ NCTB বইয়ের অধ্যায় কাঠামো রাখা হয়েছে। তোমার কলেজের টেস্টের নির্দিষ্ট অধ্যায়-সীমা/নম্বরবণ্টন আলাদা নোটিশে এলে সেটাই অগ্রাধিকার পাবে।</div>
+    <div class="subject-progress" id="subjectProgress"></div>
+    <div class="filters" id="syllabusFilters" style="margin-top:13px">
+      <button class="filter active" data-subject="all">সব বিষয়</button><button class="filter" data-subject="physics">Physics</button><button class="filter" data-subject="chemistry">Chemistry</button><button class="filter" data-subject="math">Higher Math</button><button class="filter" data-subject="biology">Biology</button><button class="filter" data-subject="ict">ICT</button>
+    </div>
+    <div id="syllabusList"></div>
+  </section>
+
+  <section class="section" id="progress">
+    <div class="section-head"><h2>অগ্রগতি ও নিজের নোট</h2><span class="tiny">তথ্য এই ডিভাইসেই থাকবে</span></div>
+    <div class="card">
+      <h3>বিষয়ভিত্তিক কাজের অগ্রগতি</h3>
+      <div class="subject-progress" id="progressBySubject"></div>
+    </div>
+    <div class="card">
+      <h3>Android ফোনে চালানোর নিয়ম</h3>
+      <div class="task-desc" style="font-size:12px;line-height:1.85">
+        ১) এই HTML ফাইলটি Download করো।<br>
+        ২) Files / My Files → Downloads → <b>hsc27_52day_tracker.html</b> চাপো, তারপর <b>Open with Chrome</b> বেছে নাও।<br>
+        ৩) এটি আলাদা করে ওয়েবসাইটে host করতে হবে না; ফাইলটি নিজেই offline চলে।<br>
+        ৪) প্রথমবার একটি checkbox টিক দিয়ে ফাইল বন্ধ করে আবার Chrome-এ খোলো—টিকটি থাকলে auto-save কাজ করছে। না থাকলে নিয়মিত <b>Backup Export</b> করে JSON ফাইলটি রেখে দিও।
+      </div>
+    </div>
+    <div class="card">
+      <h3>প্ল্যানের নিয়ম</h3>
+      <div class="task-desc" style="font-size:12px;line-height:1.8">
+        <b>প্রতিদিনের গড় লক্ষ্য:</b> ১০ ঘণ্টা ৩০ মিনিট focused study। সাধারণ দিনে প্রায় ৬ ঘণ্টা ৪৫ মিনিট নতুন/চলমান পড়া এবং ৩ ঘণ্টা ৪৫ মিনিট রিভিশন। ৪ ডিসেম্বর ও ৮ ডিসেম্বর—এই দুইটি double-class দিন হিসেবে বাড়তি Physics রাখা হয়েছে; ওই দিন Chemistry, Engineering ও Quick-revision ব্লক ছোট।<br>
+        <b>Organic:</b> প্রতিদিন ৯০ মিনিট। ৩০ নভেম্বর ১৭–১৮ নম্বর ক্লাস হয়েছে; ১ ডিসেম্বর ১৮ (রিভিশন) + ১৯, ২ ডিসেম্বর ১৯ (রিভিশন) + ২০—এভাবে প্রতিদিন আগের ক্লাসটি রিভিশন এবং পরের ক্লাসটি নতুন করে যোগ হবে।<br>
+        <b>Engineering Batch 2026:</b> প্রতিদিন ৭৫ মিনিটের selected class/segment + problem practice; ক্লাস বড় হলে ভিডিও ভাগ করে নেবে।<br>
+        <b>Chemistry:</b> আপাতত নতুন পরিমাণগত রসায়ন রাখা হয়নি; প্রথমে গুণগত রসায়নের রিভিশন, এরপর অর্থনৈতিক রসায়ন।<br>
+        <b>Biology:</b> মানব জীবনের ধারাবাহিকতার ৩/৬ ক্লাস সম্পন্ন; ১–৩ ডিসেম্বর ক্লাস ৪, ৫, ৬ এবং ৪ ডিসেম্বর পূর্ণ রিভিশন।<br>
+        <b>মেকানিক্স:</b> ৫–২৯তম দিন পর্যন্ত স্যারের চলমান স্থিতিবিদ্যা+গতিবিদ্যার ধারাবাহিক পড়া। স্যারের নির্ধারিত ক্লাসের সময় অনুযায়ী ব্লকটি সরাবে।<br>
+        <b>শেষ ৬ দিন:</b> নতুন অধ্যায় শুরু নয়—মডেল টেস্ট, ভুলের খাতা, দুর্বল টপিক ও ঘাটতি পূরণ।
+      </div>
+    </div>
+    <div class="card">
+      <h3>সব দিনের নোট দ্রুত দেখো</h3>
+      <div class="field"><label for="searchNotes">নোটে খোঁজো</label><input id="searchNotes" placeholder="যেমন: Ksp, integration, genetics..."></div>
+      <div id="notesList" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h3>ব্যাকআপ ও রিসেট</h3>
+      <p class="task-desc">ফোন/ব্রাউজার বদলালে Export করে রাখা JSON ফাইল Import করে অগ্রগতি ফিরিয়ে আনবে।</p>
+      <div class="dayfoot"><button class="btn" id="exportBtn2">Backup Export</button><button class="btn" id="importBtn2">Backup Import</button><button class="btn" id="resetAll" style="border-color:#8d4658;color:#ffadb8">সব অগ্রগতি মুছো</button></div>
+    </div>
+  </section>
+  <section class="section" id="astra">
+    <div class="section-head"><h2>Ask Astra ✦</h2><span class="tiny">তোমার Study Assistant</span></div>
+    <div class="notice ok">এখান থেকে তোমার বর্তমান রুটিন ও পড়ার অগ্রগতির সারাংশসহ ChatGPT খুলবে। সেখানে সরাসরি প্রশ্ন করতে পারবে।</div>
+    <div class="card">
+      <h3>আমাকে কী বলতে চাও?</h3>
+      <div class="field"><label for="astraQuestion">তোমার প্রশ্ন / সমস্যা</label><textarea id="astraQuestion" rows="5" placeholder="যেমন: আজ Physics-এর ক্লাস শেষ করতে পারিনি। আগামীকালের রুটিনটা ঠিক করে দাও... "></textarea></div>
+      <div class="dayfoot"><button class="btn primary" id="askAstraBtn">ChatGPT-তে Astra-কে বলো ↗</button><button class="btn" id="copyAstraBtn">প্রসঙ্গ Copy</button></div>
+      <p class="task-desc">নোট: এটি ChatGPT অ্যাপ/ওয়েবসাইটে তোমার প্রশ্ন পাঠানোর জন্য প্রস্তুত করবে। ChatGPT-এর উত্তর এই HTML ফাইলে নিজে থেকে ফিরে এসে রুটিন বদলাতে পারবে না; উত্তর অনুযায়ী পরিবর্তন চাইলে এখানে ফিরে এসে আমাকে বলবে।</p>
+      <div class="save-status" id="astraStatus">তোমার প্রশ্ন লেখো, তারপর ChatGPT-তে পাঠাও।</div>
+    </div>
+    <div class="card">
+      <h3>কী কী নিয়ে কথা বলতে পারবে?</h3>
+      <div class="task-desc" style="line-height:1.9">• আজকের কাজ অসম্পূর্ণ হলে পরের দিন সাজানো<br>• Physics/Chemistry/Math/Biology/ICT-এর সমস্যা<br>• ক্লাস নম্বর ও টপিক আপডেট<br>• নতুন পড়া ও রিভিশনের সময় বদলানো<br>• টেস্ট পরীক্ষার প্রস্তুতি ও দুর্বল অধ্যায় বিশ্লেষণ</div>
+    </div>
+  </section>
+  <div class="bottom-space"></div>
+</div>
+<script>
+const START = new Date(2026,11,1); // ১ ডিসেম্বর ২০২৬: ৩০ নভেম্বরের কাজ সম্পন্ন
+const TOTAL = 51;
+const $ = id => document.getElementById(id);
+const bn = n => new Intl.NumberFormat('bn-BD').format(n);
+const dateFmt = d => new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric'}).format(d);
+const shortFmt = d => new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'short'}).format(d);
+const weekday = d => new Intl.DateTimeFormat('bn-BD',{weekday:'short'}).format(d);
+function dateAt(i){return new Date(START.getFullYear(),START.getMonth(),START.getDate()+i)}
+function pad(n){return String(n).padStart(2,'0')}
+function dateKey(i){const d=dateAt(i);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
+function minsLabel(m){const h=Math.floor(m/60),r=m%60;return `${h?bn(h)+' ঘণ্টা ':''}${r?bn(r)+' মিনিট':''}`.trim()}
+
+const physicsCh1=['ভৌত জগৎ ও পরিমাপ','ভেক্টর','গতিবিদ্যা','নিউটনিয়ান বলবিদ্যা','কাজ, শক্তি ও ক্ষমতা','মহাকর্ষ ও অভিকর্ষ','পদার্থের গাঠনিক ধর্ম','পর্যাবৃত্ত গতি','তরঙ্গ','আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব'];
+const physicsCh2=['তাপগতিবিদ্যা','স্থির তড়িৎ','চল তড়িৎ','তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চৌম্বকত্ব','তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ','জ্যামিতিক আলোকবিজ্ঞান','ভৌত আলোকবিজ্ঞান','আধুনিক পদার্থবিজ্ঞানের সূচনা','পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান','সেমিকন্ডাক্টর ও ইলেকট্রনিক্স','জ্যোতির্বিজ্ঞান ও মহাকাশ বিজ্ঞান'];
+const chem1=['ল্যাবরেটরির নিরাপদ ব্যবহার','গুণগত রসায়ন','মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন','রাসায়নিক পরিবর্তন','কর্মমুখী রসায়ন'];
+const chem2=['পরিবেশ রসায়ন','জৈব রসায়ন','পরিমাণগত রসায়ন','তড়িৎ রসায়ন','অর্থনৈতিক রসায়ন'];
+const math1=['ম্যাট্রিক্স ও নির্ণায়ক','ভেক্টর','সরলরেখা','বৃত্ত','বিন্যাস ও সমাবেশ','ত্রিকোণমিতিক অনুপাত','সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত','ফাংশন ও ফাংশনের লেখচিত্র','অন্তরীকরণ','যোগজীকরণ'];
+const math2=['বাস্তব সংখ্যা ও অসমতা','যোগাশ্রয়ী প্রোগ্রাম','জটিল সংখ্যা','বহুপদী ও বহুপদীর সমীকরণ','দ্বিপদী বিস্তৃতি','কণিক','বিপরীত ত্রিকোণমিতিক ফাংশন ও ত্রিকোণমিতিক সমীকরণ','স্থিতিবিদ্যা','সমতলে বস্তুকণার গতি','বিস্তার পরিমাপ ও সম্ভাবনা'];
+const bio1=['কোষ ও এর গঠন','কোষ বিভাজন','কোষ রসায়ন','অণুজীব','শৈবাল ও ছত্রাক','ব্রায়োফাইটা ও টেরিডোফাইটা','নগ্নবীজী ও আবৃতবীজী উদ্ভিদ','টিস্যু ও টিস্যুতন্ত্র','উদ্ভিদ শারীরতত্ত্ব','উদ্ভিদের প্রজনন','জীবপ্রযুক্তি','জীবের পরিবেশ, বিস্তার ও সংরক্ষণ'];
+const bio2=['প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস','প্রাণী পরিচিতি','পরিপাক ও শোষণ','রক্ত ও সঞ্চালন','শ্বাসক্রিয়া ও শ্বসন','বর্জ্য ও নিষ্কাশন','চলন ও অঙ্গচালনা','সমন্বয় ও নিয়ন্ত্রণ','মানব জীবনের ধারাবাহিকতা','মানবদেহের প্রতিরক্ষা (ইমিউনিটি)','জিনতত্ত্ব ও বিবর্তন','প্রাণীর আচরণ'];
+const ict=['তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত','কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং','সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস','ওয়েব ডিজাইন পরিচিতি ও HTML','প্রোগ্রামিং ভাষা','ডেটাবেজ ম্যানেজমেন্ট সিস্টেম'];
+const subjects=[
+ {id:'physics',name:'পদার্থবিজ্ঞান',groups:[{name:'১ম পত্র',items:physicsCh1,status:'revision'},{name:'২য় পত্র',items:physicsCh2,status:'mixed'}]},
+ {id:'chemistry',name:'রসায়ন',groups:[{name:'১ম পত্র',items:chem1,status:'revision'},{name:'২য় পত্র',items:chem2,status:'mixed'}]},
+ {id:'math',name:'উচ্চতর গণিত',groups:[{name:'১ম পত্র',items:math1,status:'mixed'},{name:'২য় পত্র',items:math2,status:'mixed'}]},
+ {id:'biology',name:'জীববিজ্ঞান',groups:[{name:'১ম পত্র',items:bio1,status:'mixed'},{name:'২য় পত্র',items:bio2,status:'mixed'}]},
+ {id:'ict',name:'তথ্য ও যোগাযোগ প্রযুক্তি',groups:[{name:'একক বই',items:ict,status:'revision'}]}
+];
+// Known new/incomplete units from the student's own progress description.
+const newChapters = new Set([
+'চল তড়িৎ','পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান','সেমিকন্ডাক্টর ও ইলেকট্রনিক্স','জ্যোতির্বিজ্ঞান ও মহাকাশ বিজ্ঞান',
+'পরিমাণগত রসায়ন','অর্থনৈতিক রসায়ন','বহুপদী ও বহুপদীর সমীকরণ','স্থিতিবিদ্যা','সমতলে বস্তুকণার গতি','বিস্তার পরিমাপ ও সম্ভাবনা',
+'কোষ ও এর গঠন','নগ্নবীজী ও আবৃতবীজী উদ্ভিদ','উদ্ভিদ শারীরতত্ত্ব','উদ্ভিদের প্রজনন','জীবের পরিবেশ, বিস্তার ও সংরক্ষণ','প্রাণী পরিচিতি','মানব জীবনের ধারাবাহিকতা','জিনতত্ত্ব ও বিবর্তন'
+]);
+const teacherChapters = new Set(['বিন্যাস ও সমাবেশ']);
+
+function phys(i){
+ if(i<10){const c=[[1,2],[3],[4],[5],[6,7],[8],[9],[10],[11,12],[13]][i];return {title:`চল তড়িৎ — ক্লাস ${c.join(' ও ')}/১৩`,desc:i===9?'শেষ ক্লাসের পর সূত্র-তালিকা, বোর্ড MCQ ও ১টি CQ দিয়ে অধ্যায় বন্ধ করো।':`ক্লাস ${c.join(' ও ')} শেষ করে নিজের ভাষায় নোট; শেষে ৩–৫টি অঙ্ক/MCQ।`,focus:'physics',phase:'new'};}
+ if(i<18){const n=i-9;return {title:`পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান — ক্লাস ${n}/৮`,desc:'ক্লাসের পর মডেল/সূত্র/গ্রাফ নিজে এঁকে ৩টি সংখ্যাত্মক বা ধারণাভিত্তিক প্রশ্ন সমাধান।',focus:'physics',phase:'new'};}
+ if(i===18)return {title:'পরমাণু — পূর্ণ অধ্যায় রিকল ও সংখ্যাত্মক অনুশীলন',desc:'৮টি ক্লাসের নোট বন্ধ রেখে সূত্র, মডেল, নিউক্লিয়ার ধারণা লিখে ফেলো; ভুলগুলো আলাদা করো।',focus:'physics',phase:'new'};
+ if(i===19)return {title:'পরমাণু — CQ/MCQ + ইঞ্জিনিয়ারিং-ধাঁচের সমস্যা',desc:'সময় ধরে প্রশ্ন সমাধান; দুর্বল অংশে ফিরে গিয়ে ১ পাতার error sheet বানাও।',focus:'physics',phase:'new'};
+ if(i===20)return {title:'সেমিকন্ডাক্টর — One-shot বাকি ২ ঘণ্টা',desc:'ভিডিওর প্রথম অর্ধেক/নির্ধারিত অংশ শেষ করো; সার্কিট ডায়াগ্রাম ও মূল সংজ্ঞা লিখে রাখো।',focus:'physics',phase:'new'};
+ if(i===21)return {title:'সেমিকন্ডাক্টর — One-shot বাকি ২ ঘণ্টা',desc:'ভিডিও শেষ করে ডায়োড/ট্রানজিস্টর/লজিক-সম্পর্কিত চিত্র ও সূত্র গুছিয়ে নাও।',focus:'physics',phase:'new'};
+ if(i===22)return {title:'সেমিকন্ডাক্টর — নিজে অনুশীলন',desc:'৪ ঘণ্টার One-shot সম্পূর্ণ; এখন চিত্র, MCQ, CQ ও সার্কিট-ভিত্তিক সমস্যা নিজে করো।',focus:'physics',phase:'new'};
+ if(i===23)return {title:'জ্যোতির্বিজ্ঞান — নির্ধারিত ক্লাস',desc:'ক্লাসের নোট তৈরি; সংজ্ঞা, একক, প্রয়োজনীয় সূত্র ও ধারণাগুলো আলাদা করো।',focus:'physics',phase:'new'};
+ if(i===24)return {title:'জ্যোতির্বিজ্ঞান — বই পড়া ও অনুশীলন',desc:'বইয়ের বাকি অংশ পড়ো, নিজের ভাষায় সারাংশ লেখো, MCQ/CQ দিয়ে যাচাই করো।',focus:'physics',phase:'new'};
+ if(i<35){const n=i-25;return {title:`Physics ১ম পত্র — ${n+1}. ${physicsCh1[n]}`,desc:'দ্রুত নোট রিভিশন → সূত্র/চিত্র স্মরণ → ১০–১৫টি MCQ + ১–২টি CQ/গাণিতিক সমস্যা।',focus:'physics',phase:'revision'};}
+ if(i<46){const order=[0,1,3,4,5,6,7,2,8,9,10];const n=order[i-35];return {title:`Physics ২য় পত্র — ${n+1}. ${physicsCh2[n]}`,desc:'ধারণা, সূত্র, ডায়াগ্রাম ও বোর্ড প্রশ্ন; শেষ ২০ মিনিটে BUET/Engineering batch problem।',focus:'physics',phase:'revision'};}
+ const f=[
+ ['Physics mixed set — ১ম পত্র','দুটি অধ্যায় মিলিয়ে MCQ + CQ timed practice।'],
+ ['Physics mixed set — ২য় পত্র','তড়িৎ/আলোক/আধুনিক পদার্থবিজ্ঞান থেকে মিশ্র প্রশ্ন।'],
+ ['Physics Engineering practice','Engineering batch 2026-এর Physics class/প্রশ্ন; ভুলের খাতা আপডেট।'],
+ ['Physics full-length test','সময় ধরে পূর্ণাঙ্গ Physics practice test; পরে নম্বর নয়, ভুল বিশ্লেষণ জরুরি।'],
+ ['Physics error-log day','গত ৪৬ দিনের ভুল অঙ্ক, সূত্র ও ধারণা আবার সমাধান।'],
+ ['Physics final checklist','সব ২১ অধ্যায়: সূত্র, গ্রাফ, চিত্র, CQ ও MCQ—যা বাকি আছে চিহ্নিত করো।']
+ ][i-46];
+ return {title:f[0],desc:f[1],focus:'physics',phase:'final'};
+}
+function chem(i){
+ if(i<7){const a=['ইলেকট্রন বিন্যাস ও কোয়ান্টাম সংখ্যা','দ্রাব্যতা ও Ksp-এর ধারণা','সাধারণ আয়ন ও অধঃক্ষেপণ','ক্যাটায়ন শনাক্তকরণ','অ্যানায়ন শনাক্তকরণ','গুণগত বিশ্লেষণের বিক্রিয়া ও পর্যবেক্ষণ','গুণগত রসায়ন: পুরো অধ্যায়ের recall + MCQ/CQ'];return {title:`গুণগত রসায়ন — রিভিশন ${i+1}/৭: ${a[i]}`,desc:'আগে নিজে মনে করার চেষ্টা করো; তারপর বই/নোট মিলিয়ে ভুল সংশোধন এবং বোর্ড MCQ/CQ অনুশীলন। এটি রিভিশন, নতুন পরিমাণগত রসায়ন নয়।',focus:'chemistry',phase:'revision'};}
+ if(i<12){const a=['Haber ও Contact process','সার উৎপাদন ও শিল্প-প্রক্রিয়া','শিল্পে গ্যাস বিশ্লেষণ','খাদ্য সংরক্ষক ও ব্যবহার','অর্থনৈতিক রসায়ন: রিঅ্যাকশন/প্রক্রিয়া চার্ট + প্রশ্ন'];return {title:`অর্থনৈতিক রসায়ন — ${i-6}/৫: ${a[i-7]}`,desc:'প্রক্রিয়া, কাঁচামাল, শর্ত, উৎপাদ ও ব্যবহার টেবিল/ফ্লোচার্টে গুছিয়ে CQ/MCQ অনুশীলন।',focus:'chemistry',phase:'new'};}
+ const arr=[
+ ['১ম পত্র: ল্যাবরেটরির নিরাপদ ব্যবহার','নিরাপত্তা, যন্ত্র, পরিমাপ ও ব্যবহারিক-সম্পর্কিত প্রশ্ন।'],
+ ['১ম পত্র: গুণগত রসায়ন','ইলেকট্রন বিন্যাস, কোয়ান্টাম সংখ্যা, দ্রাব্যতা/Ksp ও আয়ন শনাক্তকরণ।'],
+ ['১ম পত্র: পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন','পর্যায়বৃত্ত প্রবণতা, বন্ধন, আকৃতি, সংকরায়ন ও পোলারিটি।'],
+ ['১ম পত্র: রাসায়নিক পরিবর্তন','সাম্যাবস্থা, Kc/Kp, pH, তাপরসায়ন ও বিক্রিয়ার গতি।'],
+ ['১ম পত্র: কর্মমুখী রসায়ন','শেষ অধ্যায়ের ব্যবহারিক/শিল্পভিত্তিক ধারণা ও বোর্ড প্রশ্ন।'],
+ ['২য় পত্র: পরিবেশ রসায়ন','বায়ুমণ্ডল, গ্যাসের সূত্র, দূষণ, ওজোন ও গ্রিনহাউস প্রভাব।'],
+ ['২য় পত্র: তড়িৎ রসায়ন','জারণ-বিজারণ, তড়িৎ বিশ্লেষণ, কোষ, ফ্যারাডে সূত্র ও ক্ষয়।'],
+ ['২য় পত্র: পরিমাণগত রসায়ন — দ্বিতীয় রাউন্ড','যে হিসাবগুলো ভুল হয়েছিল সেগুলো না দেখে আবার করো।'],
+ ['২য় পত্র: অর্থনৈতিক রসায়ন — দ্বিতীয় রাউন্ড','Haber/Contact/fertilizer/gas analysis থেকে MCQ + CQ।'],
+ ['রসায়ন ১ম পত্র — মিশ্র রিভিশন','গুণগত + পর্যায়বৃত্ত + রাসায়নিক পরিবর্তন থেকে প্রশ্ন।'],
+ ['রসায়ন ২য় পত্র — মিশ্র রিভিশন','পরিবেশ + পরিমাণগত + তড়িৎ + অর্থনৈতিক মিশ্র প্রশ্ন।']
+ ];
+ if(i<23){const a=arr[i-12];return {title:a[0],desc:a[1],focus:'chemistry',phase:'revision'};}
+ if(i<35){const a=[
+ ['রসায়ন: qualitative weak-zone','Ksp, আয়ন শনাক্তকরণ ও জটিল MCQ।'],['রসায়ন: periodic/bonding','ব্যতিক্রম, trend ও structure-based question।'],['রসায়ন: chemical change','সাম্য, pH, buffer, Hess—সমস্যা সমাধান।'],['রসায়ন: organic reactions','আজকের Organic ক্লাসের রিঅ্যাকশন ম্যাপ ও conversion।'],['রসায়ন: quantitative drill','টাইট্রেশন/স্টয়কিওমেট্রি timed calculation।'],['রসায়ন: electrochemistry','কোষ, electrode potential, Faraday numerical।'],['রসায়ন: economic chemistry','শিল্প-প্রক্রিয়ার শর্ত ও ব্যবহারের flash recall।'],['রসায়ন: board CQ practice','১ম পত্র থেকে ২টি CQ লিখে সমাধান যাচাই।'],['রসায়ন: board MCQ practice','দুই পত্র মিশিয়ে ৩০টি MCQ timed set।'],['রসায়ন: error log','সপ্তাহের ভুলগুলো আবার সমাধান।'],['রসায়ন: full mixed set','দুই পত্র থেকে timed practice।'],['রসায়ন: short test + analysis','পরীক্ষার পর অন্তত ৩০ মিনিট ভুল বিশ্লেষণ।']][i-23];return {title:a[0],desc:a[1],focus:'chemistry',phase:'revision'};}
+ const a=[
+ ['রসায়ন final mixed test','দুই পত্র থেকে timed MCQ/CQ।'],
+ ['রসায়ন final analysis','ভুল প্রশ্ন ও দুর্বল অধ্যায় পুনরায় পড়ো।'],
+ ['রসায়ন final recall','সব reaction, formula ও exception একবার লিখে ফেলো।'],
+ ['রসায়ন final checklist','কোনো অধ্যায় বাদ আছে কি না মিলিয়ে নাও।'],
+ ['Qualitative chemistry final drill','Ksp, আয়ন শনাক্তকরণ ও electron configuration।'],
+ ['Organic reaction/conversion drill','functional group, conversion ও reaction map।'],
+ ['Quantitative chemistry timed numerical','টাইট্রেশন/স্টয়কিওমেট্রি মিশ্র অঙ্ক।'],
+ ['Electrochemistry final drill','Faraday, cell potential ও electrolysis।'],
+ ['Economic chemistry process map','Haber, Contact ও fertilizer process।'],
+ ['Chemical change final recall','equilibrium, pH, buffer ও thermochemistry।'],
+ ['১ম পত্র CQ timed practice','সময় ধরে ২টি CQ; marking scheme দেখে বিশ্লেষণ।'],
+ ['২য় পত্র MCQ timed practice','সময় ধরে মিশ্র MCQ set।'],
+ ['Chemistry error log','ভুল reaction/গণনা আবার solve।'],
+ ['১ম পত্র mixed practice','সব অধ্যায় থেকে MCQ + CQ।'],
+ ['২য় পত্র mixed practice','সব অধ্যায় থেকে MCQ + CQ।'],
+ ['Chemistry model test + analysis','একটি timed test ও ভুল বিশ্লেষণ।'],
+ ['Chemistry final checklist','সব অধ্যায়, বিক্রিয়া, সূত্র ও হিসাব একবার মিলিয়ে নাও।']
+ ][i-35];return {title:a[0],desc:a[1],focus:'chemistry',phase:'final'};
+}
+function math(i){
+ if(i<3)return {title:`বহুপদী — বাকি ক্লাস ${i+1}/৩`,desc:'শেষ ৩টি ক্লাসের একটি করে শেষ করো; সংজ্ঞা/সূত্রের পাশে একটি করে উদাহরণ নিজে সমাধান।',focus:'math',phase:'new'};
+ if(i<5)return {title:`বহুপদী — অনুশীলন ${i-2}/২`,desc:'বহুপদী ও বহুপদীর সমীকরণ থেকে বইয়ের অঙ্ক + বোর্ড প্রশ্ন; ভুলের তালিকা রাখো।',focus:'math',phase:'new'};
+ if(i<30){const n=i-5;const notes=['স্যারের ক্লাস/নোট + আগের দিনের ১৫ মিনিট রিকল।','স্যারের দেওয়া অনুশীলনী খাতায় সম্পূর্ণ করো; না পারা অঙ্ক চিহ্নিত করো।','স্থিতিবিদ্যা ও গতিবিদ্যার চলমান অংশ একসঙ্গে ধরে রাখো—নতুন অন্য ম্যাথ অধ্যায় নয়।'];return {title:`স্থিতিবিদ্যা + গতিবিদ্যা — শিক্ষক-নির্দেশিত ধারাবাহিকতা (${n+1}/২৫ দিন)`,desc:notes[n%3],focus:'math',phase:'new'};}
+ if(i<35){const n=i-29;const a=['বিস্তার পরিমাপের ধারণা, পরিসর ও উপাত্ত','গড় বিচ্যুতি/প্রাসঙ্গিক পরিমাপের সূত্র ও অঙ্ক','সম্ভাবনার মৌলিক ধারণা ও নমুনাক্ষেত্র','সম্ভাবনার সূত্র, যৌগিক ঘটনা ও সমস্যা','বিস্তার + সম্ভাবনা: মিশ্র অনুশীলন ও timed test'];return {title:`বিস্তার পরিমাপ ও সম্ভাবনা — ${n+1}/৫: ${a[n]}`,desc:'প্রতিদিন ধারণা + খাতায় অঙ্ক; শেষ দিনে সূত্র না দেখে মিশ্র সেট।',focus:'math',phase:'new'};}
+ const arr=[
+ ['ম্যাট্রিক্স ও নির্ণায়ক + ভেক্টর','সূত্র/প্রক্রিয়া recall, ৮–১০টি অঙ্ক।'],['সরলরেখা + বৃত্ত','সমীকরণ, জ্যামিতিক ব্যাখ্যা ও বোর্ড প্রশ্ন।'],['ত্রিকোণমিতিক অনুপাত','পরিচিতি, সূত্র ও standard values।'],['সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত','রূপান্তর, প্রমাণ ও জটিল অঙ্ক।'],['ফাংশন ও লেখচিত্র','ডোমেইন-রেঞ্জ, গ্রাফ ও রূপান্তর।'],['অন্তরীকরণ','নিয়ম, প্রয়োগ ও admission-style problem।'],['যোগজীকরণ','সূত্র, substitution/parts এবং সমস্যা।'],['বাস্তব সংখ্যা ও অসমতা + যোগাশ্রয়ী প্রোগ্রাম','গ্রাফ ও inequality problem।'],['জটিল সংখ্যা','Argand diagram, modulus/argument ও সূত্র।'],['বহুপদী ও দ্বিপদী বিস্তৃতি','সমীকরণ, মূলের সম্পর্ক ও general term।'],['কণিক + বিপরীত ত্রিকোণমিতি','মানক রূপ, গ্রাফ ও ত্রিকোণমিতিক সমীকরণ।'],['স্থিতিবিদ্যা + সমতলে বস্তুকণার গতি','স্যারের নোট থেকে মিশ্র অঙ্ক।'],['বিস্তার পরিমাপ + সম্ভাবনা','ফর্মুলা recall ও timed set।'],['Higher Math mixed test','১ম ও ২য় পত্র মিশিয়ে সময় ধরে সমাধান।'],['Math error log','আগের ভুল অঙ্কগুলো সমাধান না দেখে আবার করো।'],['Math BUET/Engineering practice','কঠিন কিন্তু সিলেবাস-সংশ্লিষ্ট problem set।'],['Math final checklist','যে অধ্যায়ে অঙ্ক আটকে যায় সেটি চিহ্নিত করে শেষবার revise।']
+ ];
+ const a=arr[i-35];return {title:a[0],desc:a[1],focus:'math',phase:i>=45?'final':'revision'};
+}
+function bio(i){
+ if(i<5)return {title:`কোষ ও এর গঠন — ${i+1}/৫ দিন`,desc:['কোষ অঙ্গাণু ও গঠন: textbook + labelled diagram।','প্লাজমা মেমব্রেন, নিউক্লিয়াস ও অঙ্গাণুর কাজ।','মাইটোকন্ড্রিয়া/প্লাস্টিড/রাইবোসোম—তুলনামূলক ছক।','DNA/RNA, replication ও genetic code-এর প্রয়োজনীয় অংশ।','সম্পূর্ণ অধ্যায় recall + চিত্র + CQ/MCQ।'][i],focus:'biology',phase:'new'};
+ if(i<9)return {title:`নগ্নবীজী ও আবৃতবীজী উদ্ভিদ — ${i-4}/৪ দিন`,desc:['নগ্নবীজীর বৈশিষ্ট্য, প্রজনন ও উদাহরণ।','আবৃতবীজীর গঠন, ফুল/বীজ ও জীবনচক্র।','দুই দলের তুলনা, শ্রেণিবিন্যাস ও চিত্র।','পুরো অধ্যায়ের CQ/MCQ ও উদাহরণ recall।'][i-5],focus:'biology',phase:'new'};
+ if(i<15)return {title:`উদ্ভিদ শারীরতত্ত্ব — ${i-8}/৬ দিন`,desc:['পানি শোষণ ও পরিবহন।','প্রস্বেদন ও এর নিয়ন্ত্রণ।','খনিজ লবণ ও পুষ্টি।','সালোকসংশ্লেষণ: ধাপ ও প্রভাবক।','শ্বসন/উদ্ভিদ হরমোনের নির্ধারিত অংশ।','অধ্যায়ভিত্তিক diagram, CQ/MCQ ও recall।'][i-9],focus:'biology',phase:'new'};
+ if(i<20)return {title:`উদ্ভিদের প্রজনন — ${i-14}/৫ দিন`,desc:['অযৌন/যৌন প্রজনন ও ফুলের গঠন।','পরাগায়ন ও নিষেক।','ভ্রূণ, বীজ ও ফল গঠন।','প্রজননের ধাপগুলোর চিত্র ও তুলনা।','সম্পূর্ণ অধ্যায় প্রশ্ন অনুশীলন।'][i-15],focus:'biology',phase:'new'};
+ if(i<24)return {title:`জীবের পরিবেশ, বিস্তার ও সংরক্ষণ — ${i-19}/৪ দিন`,desc:['ইকোসিস্টেম, খাদ্যশৃঙ্খল ও শক্তিপ্রবাহ।','জীবভৌগোলিক অঞ্চল/বায়োম ও অভিযোজন।','বাংলাদেশের জীববৈচিত্র্য, বনাঞ্চল ও সংরক্ষণ।','অধ্যায়ের ছক, CQ/MCQ ও উদাহরণ।'][i-20],focus:'biology',phase:'new'};
+ if(i<28)return {title:`প্রাণী পরিচিতি — ${i-23}/৪ দিন`,desc:['Hydra: গঠন, জীবনপ্রক্রিয়া ও চিত্র।','রুই মাছ: বাহ্যিক/অভ্যন্তরীণ গঠন।','ঘাসফড়িং: অঙ্গতন্ত্র ও চিত্র।','তিন প্রাণীর তুলনা, লেবেলিং ও বোর্ড প্রশ্ন।'][i-24],focus:'biology',phase:'new'};
+ if(i<32)return {title:`মানব জীবনের ধারাবাহিকতা — ক্লাস ${i-25}/৬ (বাকি ৪টি)`,desc:'ইতিমধ্যে করা প্রথম ২টি বাদ দিয়ে বাকি ক্লাস; প্রজননতন্ত্র/গ্যামিট/নিষেক/ভ্রূণ বিকাশের নোট ও চিত্র।',focus:'biology',phase:'new'};
+ if(i<40)return {title:`জিনতত্ত্ব ও বিবর্তন — ক্লাস ${i-31}/৮`,desc:'ক্লাসের পর পরিভাষা, সূত্র/ক্রস, pedigree/প্রাসঙ্গিক চিত্র ও MCQ লিখে যাচাই করো।',focus:'biology',phase:'new'};
+ const arr=[
+ ['কোষ বিভাজন + কোষ রসায়ন','মাইটোসিস/মিয়োসিস, প্রোটিন, লিপিড, এনজাইম।'],['অণুজীব + শৈবাল ও ছত্রাক','বৈশিষ্ট্য, উদাহরণ, রোগ/ব্যবহার ও তুলনা।'],['ব্রায়োফাইটা/টেরিডোফাইটা + টিস্যু','জীবনচক্র, শ্রেণি-চরিত্র ও টিস্যুর চিত্র।'],['জীবপ্রযুক্তি + উদ্ভিদের নতুন অধ্যায়','প্রযুক্তি, ধাপ, প্রয়োগ; নতুন ৫ অধ্যায়ের recall।'],['প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস','পর্ব/শ্রেণির বৈশিষ্ট্য ও উদাহরণ ছক।'],['রক্ত ও সংবহন + পরিপাক','অঙ্গের চিত্র, কাজ ও প্রক্রিয়া।'],['শ্বসন + বর্জ্য ও নিষ্কাশন','প্রক্রিয়া, অঙ্গ, তুলনা ও চিত্র।'],['চলন + সমন্বয় ও নিয়ন্ত্রণ','অস্থি/পেশি, স্নায়ু/হরমোনের ছক।'],['ইমিউনিটি + প্রাণীর আচরণ','প্রতিরক্ষা ও আচরণের ধরন।'],['মানব জীবনের ধারাবাহিকতা + জিনতত্ত্ব','নতুন অধ্যায়ের ক্লাসগুলো না দেখে recall।'],['Biology diagram/CQ day','গুরুত্বপূর্ণ ৮–১০টি চিত্র এবং ২টি CQ।'],['Biology full mixed test','সময় ধরে পরীক্ষা + ভুল বিশ্লেষণ।']
+ ];const a=arr[i-40];return {title:a[0],desc:a[1],focus:'biology',phase:i>=46?'final':'revision'};
+}
+function organic(i){
+ const first=((17+i-1)%33)+1;
+ const second=(first%33)+1;
+ return {title:`জৈব রসায়ন — ক্লাস ${first} (রিভিশন) + ${second} (নতুন/পরবর্তী)`,desc:`৯০ মিনিট: ক্লাস ${first}-এর পড়া আগে দ্রুত রিভিশন, তারপর ক্লাস ${second}-এর পড়া। পরের দিন আগের দিনের দ্বিতীয় ক্লাসটি রিভিশন হবে এবং তার পরের ক্লাস নতুন করে যোগ হবে। Reaction/conversion map ও ৫–১০টি প্রশ্ন খাতায় করবে।`,focus:'chemistry',phase:'fixed'};
+}
+function eng(i){const a=[['Physics','Physics class/segment + ৩–৫টি problem'],['Chemistry','Chemistry class/segment + reaction/numerical practice'],['Higher Math','Math class/segment + খাতায় problem solve'],['Physics','Physics class/segment + আগের দিনের ভুল'],['Chemistry','Chemistry class/segment + board/admission MCQ'],['Higher Math','Math class/segment + timed problem'],['Mixed test','সপ্তাহের Engineering batch test / প্রশ্নব্যাংক + error log']][i%7];return {title:`Engineering Batch 2026 — ${a[0]}`,desc:`৭৫ মিনিট: ${a[1]}। ক্লাস ১.৫–২ ঘণ্টা হলে ২ ভাগে দেখো; প্রতিদিন পুরো ভিডিও শেষ করতেই হবে এমন নয়।`,focus:'engineering',phase:'fixed'};}
+function quick(i){
+ const a=[
+ ['ICT ১ম অধ্যায়: বিশ্ব ও বাংলাদেশ প্রেক্ষিত','১ম দিন: গুরুত্বপূর্ণ প্রযুক্তি/পরিভাষা ও বোর্ড MCQ।'],['ICT ১ম অধ্যায়: রিভিশন','২য় দিন: পুরো অধ্যায় recall + CQ/MCQ।'],
+ ['ICT ২য় অধ্যায়: Data communication','উপাদান, bandwidth, transmission rate।'],['ICT ২য় অধ্যায়: Transmission','মোড/মেথড, simplex/duplex, synchronous/asynchronous।'],['ICT ২য় অধ্যায়: Network','মাধ্যম, topology, device ও network type।'],
+ ['ICT ৩য় অধ্যায়: Number system','প্রথম অংশ জানা—কঠিন conversion ও practice।'],['ICT ৩য় অধ্যায়: Boolean algebra ও logic gate','আগে করা অর্ধেকের পর থেকে; algebra simplification ও truth table।'],['ICT ৩য় অধ্যায়: সমন্বিত বর্তনী ও digital devices','IC, encoder/decoder, adder ও device।'],['ICT ৩য় অধ্যায়: Sequential circuit','flip-flop, register, counter; মিশ্র অনুশীলন।'],
+ ['ICT ৪র্থ অধ্যায়: Web design ও HTML','website structure, tag, element, attribute।'],['ICT ৪র্থ অধ্যায়: HTML practice','list, link, image, table ও basic page-writing practice।'],
+ ['ICT ৫ম অধ্যায়: Programming basics','language, compiler/interpreter, algorithm ও flowchart।'],['ICT ৫ম অধ্যায়: C basics','data type, variable, operator, input/output।'],['ICT ৫ম অধ্যায়: Conditions ও loops','if/else, switch, for/while/do-while problem।'],['ICT ৫ম অধ্যায়: Array/function','program trace, array ও function practice।'],
+ ['ICT ৬ষ্ঠ অধ্যায়: Database & DBMS','table, field, record, key, relationship।'],['ICT ৬ষ্ঠ অধ্যায়: SQL + test','SELECT/INSERT/UPDATE/DELETE + chapter test।'],['ICT full revision test','৬ অধ্যায় থেকে timed MCQ + practical concept check।'],
+ ['Chemistry ১ম পত্র: Lab safety','নিরাপদ ব্যবহার, যন্ত্রপাতি ও পরিমাপ।'],['Chemistry ১ম পত্র: Qualitative','Ksp, আয়ন শনাক্তকরণ, electron configuration।'],['Chemistry ১ম পত্র: Periodic/bonding','trend, bond, hybridization, shape।'],['Chemistry ১ম পত্র: Chemical change','equilibrium, Kc/Kp, pH, buffer।'],['Chemistry ১ম পত্র: Applied chemistry','শিল্প/ব্যবহারভিত্তিক প্রশ্ন।'],['Chemistry ২য় পত্র: Environment','বায়ুমণ্ডল, গ্যাস, দূষণ।'],['Chemistry ২য় পত্র: Electrochemistry','electrolysis, cell, Faraday numerical।'],['Chemistry: Quantitative drill','স্টয়কিওমেট্রি ও টাইট্রেশন মিশ্র অঙ্ক।'],['Chemistry: Economic chapter recall','Haber, Contact, fertilizer, industrial gas।'],
+ ['Biology: Cell division + cell chemistry','চিত্র ও মূল প্রক্রিয়া recall।'],['Biology: Microbes + algae/fungi','বৈশিষ্ট্য, উদাহরণ ও তুলনা।'],['Biology: Bryophyta/Pteridophyta','জীবনচক্র ও শ্রেণির বৈশিষ্ট্য।'],['Biology: Tissue + biotechnology','চিত্র/প্রয়োগ/ধাপ।'],['Biology: Animal diversity','পর্বভিত্তিক বৈশিষ্ট্য ও উদাহরণ।'],['Biology: Human physiology I','রক্ত, সংবহন, পরিপাক।'],['Biology: Human physiology II','শ্বসন, নিষ্কাশন, চলন, সমন্বয়।'],['Biology: Immunity + behaviour','প্রতিরক্ষা ও আচরণের ধরন।'],
+ ['Math: Matrix + Vector','সূত্র recall ও অঙ্ক।'],['Math: Straight line + Circle','সমীকরণ ও জ্যামিতিক প্রয়োগ।'],['Math: Trigonometry + Function','পরিচিতি, graph, domain/range।'],['Math: Calculus','Differentiation + Integration practice।'],['Math ২য় পত্র: Real/Complex/LP','অসমতা, complex number ও graph-based problem।'],['Math ২য় পত্র: Polynomial/Binomial/Conics','formula recall ও CQ।'],['Math ২য় পত্র: Inverse trig + Mechanics','মিশ্র problem solving।'],
+ ['Physics: ১ম পত্র recall','দুইটি দুর্বল অধ্যায় থেকে সূত্র/MCQ।'],['Physics: ২য় পত্র recall','তড়িৎ/আলোক/আধুনিক অংশ থেকে mixed set।'],['Chemistry board CQ','১ম ও ২য় পত্র থেকে লিখিত অনুশীলন।'],['Chemistry timed MCQ','দুই পত্র মিশিয়ে timed MCQ।'],['Physics error log','ভুল formula/concept/diagram ঠিক করো।'],['Higher Math timed CQ','একটি ১ম পত্র ও একটি ২য় পত্রের CQ।'],['Biology diagrams + CQ','চিত্র আঁকা, label, CQ outline।'],['ICT final test','৬ অধ্যায় থেকে timed test।'],['Full model test + analysis','একটি পূর্ণ বিষয়ভিত্তিক/মিশ্র পরীক্ষা; ভুলগুলো চিহ্নিত করো।'],['Weak-topic buffer + final checklist','বাকি থাকা অধ্যায়/প্র্যাকটিস শেষ; নতুন কিছু শুরু করবে না।']
+ ];const x=a[Math.min(i,a.length-1)];return {title:x[0],desc:x[1],focus:i<18?'ict':i<27?'chemistry':i<35?'biology':i<42?'math':i<44?'physics':'final',phase:i>=45?'final':'revision'};
+}
+function tasksFor(i){
+ const d=dateAt(i);const scheduleDay=i+1; const double=[4,8].includes(scheduleDay);
+ const defs=[
+  {id:'physics',subject:'পদার্থবিজ্ঞান',time:double?240:165,kind:scheduleDay<25?'new':'revision',data:phys(i+2)},
+  {id:'chem',subject:'রসায়ন',time:double?45:75,kind:scheduleDay<12?'new':'revision',data:chem(i)},
+  {id:'math',subject:'উচ্চতর গণিত',time:75,kind:scheduleDay<35?'new':'revision',data:i===0?{title:'বহুপদী — বাকি ক্লাস ১/৩ + Statics ৮.২',desc:'বহুপদীর পরবর্তী ক্লাসটি করো। স্যারের স্থিতিবিদ্যার ক্লাস চললে আজ ৮.২-এর পরের অংশ/নোটও চালিয়ে নাও।',focus:'math',phase:'new'}:math(i)},
+  {id:'bio',subject:'জীববিজ্ঞান',time:90,kind:scheduleDay<40?'new':'revision',data:i===0?{title:'মানব জীবনের ধারাবাহিকতা — ক্লাস ৪/৬',desc:'আগের ৩টি ক্লাস সম্পন্ন। আজ ৪ নম্বর ক্লাস; প্রজননতন্ত্র/গ্যামিট/নিষেক/ভ্রূণ বিকাশের নোট ও চিত্র তৈরি করো。',focus:'biology',phase:'new'}:i===1?{title:'মানব জীবনের ধারাবাহিকতা — ক্লাস ৫/৬',desc:'ক্লাস ৫ শেষ করে আগের ক্লাসের গুরুত্বপূর্ণ বিষয় ১০–১৫ মিনিট recall করো。',focus:'biology',phase:'new'}:i===2?{title:'মানব জীবনের ধারাবাহিকতা — ক্লাস ৬/৬',desc:'শেষ ক্লাস; ছয়টি ক্লাসের ধারাবাহিকতা, চিত্র ও গুরুত্বপূর্ণ পরিভাষা গুছিয়ে নাও。',focus:'biology',phase:'new'}:i===3?{title:'মানব জীবনের ধারাবাহিকতা — পূর্ণ রিভিশন + CQ/MCQ',desc:'ছয়টি ক্লাসের নোট বন্ধ রেখে recall, চিত্র আঁকা এবং বোর্ড CQ/MCQ অনুশীলন。',focus:'biology',phase:'revision'}:bio(i-4)},
+  {id:'organic',subject:'জৈব রসায়ন',time:90,kind:'fixed',data:organic(i+1)},
+  {id:'eng',subject:'Engineering Batch 2026',time:double?60:75,kind:'fixed',data:eng(i+1)},
+  {id:'quick',subject:'দ্রুত রিভিশন / ICT',time:double?30:60,kind:'revision',data:quick(i+7)}
+ ];
+ return defs.map(t=>({...t,title:t.data.title,desc:t.data.desc,focus:t.data.focus,phase:t.data.phase}));
+}
+
+let state={checks:{},notes:{},hours:{},mood:{},chapterDone:{}};
+let storageOK=true;
+try{const saved=localStorage.getItem('hsc27_tracker_v1');if(saved){const p=JSON.parse(saved);state={...state,...p};}localStorage.setItem('__hsc_test','1');localStorage.removeItem('__hsc_test');}catch(e){storageOK=false;}
+function save(){try{localStorage.setItem('hsc27_tracker_v1',JSON.stringify(state));$('saveStatus').textContent='Auto-save হয়েছে ✓';}catch(e){storageOK=false;$('saveStatus').textContent='Auto-save blocked — Backup Export করে রাখো';$('storageNotice').className='notice';$('storageNotice').textContent='এই ব্রাউজারে local save বন্ধ। কাজ শেষে Backup Export করে JSON ফাইল রেখে দিও; পরে Import করে ফিরিয়ে আনবে।';}}
+if(!storageOK){$('storageNotice').className='notice';$('storageNotice').textContent='এই ব্রাউজারে local save পাওয়া যায়নি। কাজ শেষে Backup Export করে JSON ফাইল রেখে দিও; পরে Import করে ফিরিয়ে আনবে।';}
+let selected=0;
+const tabs=[...document.querySelectorAll('.tab')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));if(b.dataset.tab==='roadmap')renderRoadmap();if(b.dataset.tab==='syllabus')renderSyllabus();if(b.dataset.tab==='progress')renderProgress();}));
+function getChecks(i){return state.checks[dateKey(i)]||{}}
+function pctForDay(i){const c=getChecks(i),t=tasksFor(i);return Math.round(t.filter(x=>c[x.id]).length/t.length*100)}
+function totalPct(){let done=0,total=0;for(let i=0;i<TOTAL;i++){const c=getChecks(i);tasksFor(i).forEach(t=>{total++;if(c[t.id])done++;});}return total?Math.round(done/total*100):0;}
+function renderHeader(){const d=dateAt(selected),ts=tasksFor(selected),c=getChecks(selected),done=ts.filter(t=>c[t.id]).length,minutes=ts.reduce((s,t)=>s+(c[t.id]?t.time:0),0),newMin=ts.filter(t=>t.kind==='new').reduce((s,t)=>s+t.time,0),revMin=ts.filter(t=>t.kind!=='new').reduce((s,t)=>s+t.time,0);$('dayKicker').textContent=`DAY ${bn(selected+1)} / ${bn(TOTAL)}`;$('heroDate').textContent=dateFmt(d);$('dayFocus').textContent=selected<10?'মূল ফোকাস: চলতড়িৎ + একই অধ্যায়ের practice':selected<25?'মূল ফোকাস: Physics backlog + Chem/Math/Bio new units':selected<41?'মূল ফোকাস: নতুন অংশ শেষ করে রিভিশন বাড়ানো':'মূল ফোকাস: মডেল টেস্ট, ভুল বিশ্লেষণ ও buffer';$('doneCount').textContent=`${bn(done)}/${bn(ts.length)}`;$('doneHours').textContent=`${bn(Math.floor(minutes/60))}h${minutes%60?` ${bn(minutes%60)}m`:''}`;$('overallPct').textContent=`${bn(totalPct())}%`;$('dayBar').style.width=`${Math.round(done/ts.length*100)}%`;$('dayProgressText').textContent=`${bn(done)} / ${bn(ts.length)}টি কাজ সম্পন্ন · ${bn(Math.round(done/ts.length*100))}%`;$('newRevRatio').textContent=`নতুন/চলমান ${bn(Math.floor(newMin/60))}h ${bn(newMin%60)}m · রিভিশন ${bn(Math.floor(revMin/60))}h ${bn(revMin%60)}m`;}
+function renderToday(){const d=dateAt(selected),key=dateKey(selected),ts=tasksFor(selected),c=getChecks(selected);$('dateSelect').value=String(selected);$('taskList').innerHTML='';ts.forEach(t=>{const el=document.createElement('article');el.className='task'+(c[t.id]?' done':'');const tag=t.kind==='new'?'নতুন পড়া':t.kind==='fixed'?'Daily / fixed':'রিভিশন';el.innerHTML=`<input class="check" type="checkbox" aria-label="${t.subject} সম্পন্ন" ${c[t.id]?'checked':''}><div><div class="task-title"></div><p class="task-desc"></p><div class="task-meta"><span class="tag ${t.kind==='new'?'new':t.kind==='fixed'?'fixed':'rev'}">${tag}</span><span class="tag">${t.subject}</span></div><textarea class="task-note" rows="1" placeholder="এই ব্লকে কী করেছ / কোন অংশ বাকি?">${escapeHtml((state.notes[key]||{})[t.id]||'')}</textarea></div><div class="mins">${minsLabel(t.time)}</div>`;el.querySelector('.task-title').textContent=t.title;el.querySelector('.task-desc').textContent=t.desc;const cb=el.querySelector('input');cb.addEventListener('change',()=>{state.checks[key]=state.checks[key]||{};state.checks[key][t.id]=cb.checked;save();renderHeader();renderWeek();el.classList.toggle('done',cb.checked);});const note=el.querySelector('textarea');note.addEventListener('input',()=>{state.notes[key]=state.notes[key]||{};state.notes[key][t.id]=note.value;save();});$('taskList').appendChild(el);});
+ $('actualHours').value=state.hours[key]??'';$('dayMood').value=state.mood[key]??'';$('dayNote').value=(state.notes[key]||{}).general||'';renderHeader();renderWeek();}
+function renderWeek(){const start=Math.floor(selected/7)*7;const box=$('weekGrid');box.innerHTML='';for(let i=start;i<Math.min(start+7,TOTAL);i++){const d=dateAt(i),p=pctForDay(i),b=document.createElement('button');b.className='day-chip'+(i===selected?' selected':'');b.innerHTML=`<span>${weekday(d)}</span><b>${bn(d.getDate())}</b><i><em style="width:${p}%"></em></i>`;b.addEventListener('click',()=>selectDay(i));box.appendChild(b);}}
+function selectDay(i){selected=Math.max(0,Math.min(TOTAL-1,i));renderToday();}
+$('dateSelect').innerHTML=Array.from({length:TOTAL},(_,i)=>`<option value="${i}">দিন ${bn(i+1)} · ${dateFmt(dateAt(i))}</option>`).join('');$('dateSelect').addEventListener('change',e=>selectDay(Number(e.target.value)));$('prevDay').onclick=()=>selectDay(selected-1);$('nextDay').onclick=()=>selectDay(selected+1);
+$('markAll').onclick=()=>{const k=dateKey(selected);state.checks[k]={};tasksFor(selected).forEach(t=>state.checks[k][t.id]=true);save();renderToday();};$('clearDay').onclick=()=>{if(confirm('আজকের সব checkbox reset করবে?')){delete state.checks[dateKey(selected)];save();renderToday();}};
+$('actualHours').addEventListener('input',e=>{state.hours[dateKey(selected)]=e.target.value;save();});$('dayMood').addEventListener('change',e=>{state.mood[dateKey(selected)]=e.target.value;save();});$('dayNote').addEventListener('input',e=>{state.notes[dateKey(selected)]=state.notes[dateKey(selected)]||{};state.notes[dateKey(selected)].general=e.target.value;save();});
+function renderRoadmap(filter='all'){const box=$('planList');box.innerHTML='';for(let i=0;i<TOTAL;i++){const ts=tasksFor(i),p=pctForDay(i),main=ts[0].title,secondary=ts.slice(1,4).map(t=>t.title.split('—')[0].trim()).join(' · ');const f=filter==='all'||(filter==='final'?i>=45:ts.some(t=>t.focus===filter));if(!f)continue;const b=document.createElement('button');b.className='plan-row'+(i===selected?' current':'');b.innerHTML=`<div class="plan-date">দিন ${bn(i+1)}<br><span class="tiny">${shortFmt(dateAt(i))}</span></div><div class="plan-main"><b></b><small></small></div><div class="plan-pct">${bn(p)}%</div>`;b.querySelector('b').textContent=main;b.querySelector('small').textContent=secondary;b.addEventListener('click',()=>{selectDay(i);tabs.find(x=>x.dataset.tab==='today').click();window.scrollTo({top:0,behavior:'smooth'});});box.appendChild(b);}}
+document.querySelectorAll('#roadFilters .filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#roadFilters .filter').forEach(x=>x.classList.toggle('active',x===b));renderRoadmap(b.dataset.filter);}));
+function chapterStatus(item,subjectId){if(state.chapterDone[item])return 'done';if(teacherChapters.has(item))return 'teacher';if(newChapters.has(item))return 'new';return 'revision';}
+function renderSyllabus(filter='all'){
+ const sp=$('subjectProgress');sp.innerHTML='';subjects.forEach(s=>{const all=s.groups.flatMap(g=>g.items),done=all.filter(x=>state.chapterDone[x]).length,p=Math.round(done/all.length*100);const el=document.createElement('div');el.className='subprog';el.innerHTML=`<b>${s.name}</b><small>${bn(done)} / ${bn(all.length)} অধ্যায় টিক দেওয়া · ${bn(p)}%</small><div class="mini-bar"><i style="width:${p}%"></i></div>`;sp.appendChild(el);});
+ const box=$('syllabusList');box.innerHTML='';subjects.filter(s=>filter==='all'||s.id===filter).forEach(s=>{const wrap=document.createElement('div');wrap.className='subject-block';const total=s.groups.reduce((n,g)=>n+g.items.length,0),done=s.groups.flatMap(g=>g.items).filter(x=>state.chapterDone[x]).length;wrap.innerHTML=`<div class="subject-title"><span>${s.name}</span><span class="tiny">${bn(done)}/${bn(total)} complete</span></div>`;s.groups.forEach(g=>{const sub=document.createElement('div');sub.className='tiny';sub.style.margin='7px 2px 5px';sub.textContent=g.name;wrap.appendChild(sub);g.items.forEach((name,j)=>{const st=chapterStatus(name,s.id);const row=document.createElement('div');row.className='chapter';row.innerHTML=`<input type="checkbox" ${state.chapterDone[name]?'checked':''} aria-label="${name} সম্পন্ন"><label></label><span class="status-pill ${st}">${st==='new'?'নতুন':st==='teacher'?'স্যার পড়াবেন':st==='done'?'সম্পন্ন':'রিভিশন'}</span>`;row.querySelector('label').innerHTML=`<b>${bn(j+1)}. ${escapeHtml(name)}</b><small>${st==='new'?'নতুন/অসম্পূর্ণ—রোডম্যাপ অনুযায়ী শেষ করো':st==='teacher'?'অফলাইন শিক্ষকের সঙ্গে চলবে; নিজের আলাদা ব্লক ধরা হয়নি':st==='done'?'তুমি সম্পন্ন হিসেবে টিক দিয়েছ':'আগে পড়া—রিভিশন ও প্রশ্ন অনুশীলন'}</small>`;row.querySelector('input').addEventListener('change',e=>{if(e.target.checked)state.chapterDone[name]=true;else delete state.chapterDone[name];save();renderSyllabus(filter);renderHeader();});wrap.appendChild(row);});});box.appendChild(wrap);});}
+document.querySelectorAll('#syllabusFilters .filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#syllabusFilters .filter').forEach(x=>x.classList.toggle('active',x===b));renderSyllabus(b.dataset.subject);}));
+function renderProgress(){const box=$('progressBySubject');box.innerHTML='';const ids=['physics','chemistry','math','biology','ict'];const names={physics:'Physics',chemistry:'Chemistry',math:'Higher Math',biology:'Biology',ict:'ICT'};ids.forEach(id=>{const arr=[];for(let i=0;i<TOTAL;i++)tasksFor(i).filter(t=>t.focus===id||id==='chemistry'&&t.id==='organic').forEach(t=>arr.push({i,t,done:!!getChecks(i)[t.id]}));const done=arr.filter(x=>x.done).length,p=arr.length?Math.round(done/arr.length*100):0;const el=document.createElement('div');el.className='subprog';el.innerHTML=`<b>${names[id]}</b><small>${bn(done)} / ${bn(arr.length)} task blocks · ${bn(p)}%</small><div class="mini-bar"><i style="width:${p}%"></i></div>`;box.appendChild(el);});
+ const q=$('searchNotes').value.toLowerCase();const list=$('notesList');list.innerHTML='';let count=0;for(let i=0;i<TOTAL;i++){const key=dateKey(i),n=state.notes[key]||{},items=[n.general,...Object.values(n).filter(x=>typeof x==='string'&&x!==n.general)].filter(x=>x&&x.trim());if(!items.length)continue;const text=items.join(' · ');if(q&&!text.toLowerCase().includes(q))continue;const el=document.createElement('div');el.className='chapter';el.innerHTML=`<label><b>দিন ${bn(i+1)} · ${dateFmt(dateAt(i))}</b><small></small></label><button class="btn small">খুলো</button>`;el.querySelector('small').textContent=text;el.querySelector('button').onclick=()=>{selectDay(i);tabs.find(x=>x.dataset.tab==='today').click();};list.appendChild(el);count++;}if(!count)list.innerHTML='<div class="footnote">এখনও কোনো নোট নেই, অথবা খোঁজার শব্দের সঙ্গে মিল নেই।</div>';}
+$('searchNotes').addEventListener('input',renderProgress);
+function buildAstraPrompt(){
+ const q=$('astraQuestion').value.trim();
+ const day=selected, d=dateAt(day), tasks=tasksFor(day);
+ const taskText=tasks.map(t=>`- ${t.subject}: ${t.title} (${minsLabel(t.time)}; ${t.kind})\n  ${t.desc}`).join('\n');
+ const done=getChecks(day);
+ const completed=tasks.filter(t=>done[t.id]).map(t=>t.title);
+ const notes=(state.notes[dateKey(day)]||{});
+ return `তুমি আমার HSC ২০২৭ ও Engineering/BUET প্রস্তুতির Study Assistant। আমার স্টাডি ট্র্যাকার থেকে বর্তমান তথ্য নিচে দিলাম। বাংলায় সংক্ষিপ্ত, বাস্তবসম্মতভাবে সাহায্য করবে। রুটিন বদলানোর আগে আমার দেওয়া সীমাবদ্ধতা মানবে।\n\nতারিখ: ${dateFmt(d)} (দিন ${day+1}/৫১)\nদৈনিক লক্ষ্য: ১০.৫ ঘণ্টা\nআজকের নির্ধারিত কাজ:\n${taskText}\n\nসম্পন্ন কাজ: ${completed.join(' | ')||'এখনও টিক দেওয়া হয়নি'}\nআজকের নোট: ${notes.general||'নেই'}\n\nআমার প্রশ্ন: ${q||'আমার আজকের রুটিন বিশ্লেষণ করে পরামর্শ দাও।'}\n\nপ্রয়োজনে পরের দিনের পরিবর্তিত কাজগুলো স্পষ্টভাবে তারিখ ও টপিক/ক্লাস নম্বরসহ লিখবে।`
+}
+async function copyAstraPrompt(){const prompt=buildAstraPrompt();try{await navigator.clipboard.writeText(prompt);$('astraStatus').textContent='প্রসঙ্গ Copy হয়েছে। এখন ChatGPT খুলে Paste করতে পারো.';}catch(e){$('astraStatus').textContent='Clipboard অনুমতি পাওয়া যায়নি। ChatGPT খুলে প্রশ্নটি লিখে দাও.';}}
+$('copyAstraBtn').onclick=copyAstraPrompt;
+$('askAstraBtn').onclick=()=>{const prompt=buildAstraPrompt();const url='https://chatgpt.com/?q='+encodeURIComponent(prompt);window.open(url,'_blank','noopener');$('astraStatus').textContent='ChatGPT খোলার চেষ্টা করা হয়েছে। না খুললে প্রসঙ্গ Copy করে ChatGPT অ্যাপে Paste করো.';};
+function escapeHtml(str){return String(str).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));}
+function exportBackup(){const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),state},null,2)],{type:'application/json'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='HSC27_Study_Tracker_Backup.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);}
+function importBackup(file){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.state||typeof d.state!=='object')throw new Error('invalid');state={...state,...d.state};save();renderToday();renderSyllabus();renderProgress();alert('Backup import হয়েছে।');}catch(e){alert('ফাইলটি সঠিক backup JSON নয়।');}};r.readAsText(file);}
+$('exportBtn').onclick=$('exportBtn2').onclick=exportBackup;$('importBtn').onclick=$('importBtn2').onclick=()=>$('importFile').click();$('importFile').addEventListener('change',e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value='';});$('resetAll').onclick=()=>{if(confirm('সব checkbox, নোট ও অগ্রগতি মুছে যাবে। নিশ্চিত?')){state={checks:{},notes:{},hours:{},mood:{},chapterDone:{}};save();renderToday();renderSyllabus();renderProgress();}};
+// Start on the current date if it falls inside the plan; otherwise show Day 1.
+const now=new Date();const offset=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-START)/86400000);selected=offset>=0&&offset<TOTAL?offset:0;
+renderToday();renderRoadmap();renderSyllabus();renderProgress();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => {
+      console.warn("Offline support could not be enabled:", err);
+    });
+  });
+}
+</script>
+\n</body>
+</html>

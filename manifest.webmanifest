@@ -1,0 +1,25 @@
+{
+  "name": "HSC 27 Study OS",
+  "short_name": "HSC 27",
+  "description": "HSC 2027 personal study planner and revision tracker",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0f1b",
+  "theme_color": "#111322",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
